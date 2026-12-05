@@ -1,6 +1,6 @@
 # Alerta temprana de cambio de carrera — Región del Biobío
 
-**ACIF104 Aprendizaje de Máquina · Universidad Andrés Bello · Sumativa 1 · Grupo 2**
+**ACIF104 Aprendizaje de Máquina · Universidad Andrés Bello · Sumativa 2 · Grupo 2**
 
 Integrantes: Christian Fuentes, Bastián González, Javier Jorquera y Andrea Luna
 
@@ -28,11 +28,11 @@ Las instituciones de educación superior necesitan identificar a tiempo a los es
 ## 3. Estructura del repositorio
 
 ```
-acif104_Grupo2_cambio_carrera_biobio/
+acif104_s9_equipo2
 ├── README.md
 ├── .gitignore
 ├── notebook/
-│   └── acif104_s6_grupo2.ipynb       # Análisis completo: EDA, modelos, SHAP y pruebas de la API
+│   └── acif104_s9_equipo2.ipynb       # Análisis completo: EDA, modelos, SHAP y pruebas de la API
 ├── data/
 │   └── matricula_biobio_dataset.zip  # Dataset comprimido (CSV con separador ";")
 ├── api/
@@ -42,7 +42,7 @@ acif104_Grupo2_cambio_carrera_biobio/
 │   ├── modelo_xgboost.json           # Clasificador XGBoost en formato nativo
 │   └── requirements.txt              # Dependencias de la aplicación
 └── docs/
-    ├── acif104_s6_grupo2.pdf     
+    ├── acif104_s9_equipo2.pdf     
     └── capturas/                     # Capturas de la aplicación en funcionamiento
 ```
 
@@ -54,15 +54,15 @@ acif104_Grupo2_cambio_carrera_biobio/
 
 ## 5. Notebook en Google Colab
 
-[![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/anluni/acif104_Grupo2_cambio_carrera_biobio/blob/main/notebook/acif104_s6_grupo2.ipynb)
+[![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/anluni/acif104_s9_equipo2/blob/main/notebook/acif104_s6_grupo2.ipynb)
 
 ### 5.1 Ver el notebook sin ejecutarlo
 
 El notebook se guardó **con todos sus resultados** (tablas, gráficos y métricas), por lo que se puede revisar sin ejecutar nada:
 
-- **En GitHub:** abrir `notebook/acif104_s6_grupo2.ipynb`. GitHub muestra el código y los resultados.
+- **En GitHub:** abrir `notebook/acif104_s9_equipo2.ipynb`. GitHub muestra el código y los resultados.
 - **En Colab:** presionar el botón **Abrir en Colab** de arriba.
-- Si GitHub no logra mostrar el archivo por su tamaño, usar [nbviewer](https://nbviewer.org/github/anluni/acif104_Grupo2_cambio_carrera_biobio/blob/main/notebook/acif104_s6_grupo2.ipynb).
+- Si GitHub no logra mostrar el archivo por su tamaño, usar [nbviewer](https://nbviewer.org/github/anluni/acif104_s9_equipo2/blob/main/notebook/acif104_s6_grupo2.ipynb).
 
 ### 5.2 Estructura del notebook
 
@@ -163,15 +163,39 @@ Ejemplo de solicitud a `/predecir`:
 Ejemplo de respuesta:
 ```json
 {
-  "puntaje_riesgo": 0.0403,
+  "puntaje_riesgo": 0.1116,
   "umbral": 0.37,
   "alerta": false,
   "mensaje": "Riesgo bajo: no se requiere acción inmediata.",
-  "rango_edad": "35 a 39 años",
+  "rango_edad": "40 y más años",
   "factores": [
-    {"variable": "fec_nac_alu", "contribucion": -1.3353, "efecto": "disminuye el riesgo"}
+    {
+      "variable": "fec_nac_alu",
+      "contribucion": -1.312,
+      "efecto": "disminuye el riesgo"
+    },
+    {
+      "variable": "costo_proceso_titulacion",
+      "contribucion": 0.4012,
+      "efecto": "aumenta el riesgo"
+    },
+    {
+      "variable": "nivel_carrera_1",
+      "contribucion": -0.3722,
+      "efecto": "disminuye el riesgo"
+    },
+    {
+      "variable": "nomb_inst",
+      "contribucion": -0.2964,
+      "efecto": "disminuye el riesgo"
+    },
+    {
+      "variable": "nivel_carrera_2",
+      "contribucion": -0.1947,
+      "efecto": "disminuye el riesgo"
+    }
   ],
-  "latencia_ms": 33.2
+  "latencia_ms": 35.9
 }
 ```
 
