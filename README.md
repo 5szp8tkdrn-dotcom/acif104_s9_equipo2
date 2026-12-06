@@ -2,7 +2,11 @@
 
 **ACIF104 Aprendizaje de Máquina · Universidad Andrés Bello · Sumativa 2 · Grupo 2**
 
-Integrantes: Christian Fuentes, Bastián González, Javier Jorquera y Andrea Luna
+Integrantes: 
+Christian Fuentes,
+Bastián González = Preparación de datos, comparación de modelos.
+Javier Jorquera y 
+Andrea Luna
 
 ---
 
